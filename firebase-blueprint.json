@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public mentor and learner directory card containing no PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "bio": { "type": "string", "maxLength": 240 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "completedSessions": { "type": "integer" },
+        "creditsEarned": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "badges": { "type": "array", "description": "Unlocked badge IDs (max 12)" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "avatarUrl", "completedSessions", "creditsEarned", "xp", "streak", "badges", "isPublic", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Owner-only private user account document containing email, roll number, and starting credit allocation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "startingCredits": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "badges": { "type": "array" },
+        "quizPassedIds": { "type": "array" },
+        "tutorQuestionsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "rollNumber", "theme", "avatarUrl", "startingCredits", "xp", "streak", "badges", "quizPassedIds", "tutorQuestionsCount", "createdAt", "updatedAt"]
+    },
+    "SkillOffer": {
+      "title": "SkillOffer",
+      "description": "Peer skill teaching offer listed in the live SkillSwap Marketplace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "mentorAvatar": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["Programming", "Design", "Music", "Languages", "Math & Science", "Career & Writing"] },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "durationMinutes": { "type": "integer", "enum": [30, 60] },
+        "creditCost": { "type": "integer" },
+        "ratings": { "type": "array" },
+        "slots": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "mentorId", "mentorName", "mentorAvatar", "title", "description", "category", "level", "durationMinutes", "creditCost", "ratings", "slots", "isActive", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Peer session booking connecting one learner, one mentor, and one time slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerTitle": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Programming", "Design", "Music", "Languages", "Math & Science", "Career & Writing"] },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "slotId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "mentorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "startTime": { "type": "string", "maxLength": 40 },
+        "durationMinutes": { "type": "integer", "enum": [30, 60] },
+        "creditCost": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Booked", "Completed", "Cancelled"] },
+        "rating": { "type": "object" },
+        "refundAmount": { "type": "integer" },
+        "refundRule": { "type": "string", "enum": ["full", "half_rounded_down"] },
+        "cancelledAt": { "type": "string", "maxLength": 40 },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "offerId", "offerTitle", "category", "level", "slotId", "learnerId", "learnerName", "mentorId", "mentorName", "startTime", "durationMinutes", "creditCost", "status", "rating", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Immutable time-credit wallet transaction record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["booking", "refund", "earning"] },
+        "amount": { "type": "integer" },
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "counterpartyName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 200 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "type", "amount", "bookingId", "offerTitle", "counterpartyName", "note", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Publicly readable mentor & learner profiles (no PII)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only private profile storing email, roll number, starting credits, and progress."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/SkillOffer" },
+      "description": "Live peer skill offers in the SkillSwap marketplace."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Live peer session bookings scoped strictly to learner and mentor."
+    },
+    "/ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Append-only time-credit transaction ledger scoped strictly to owning member."
+    }
+  }
+}

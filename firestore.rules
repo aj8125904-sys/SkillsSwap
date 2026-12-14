@@ -1,0 +1,382 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Security Primitives ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidCategory(cat) {
+      return cat in ['Programming', 'Design', 'Music', 'Languages', 'Math & Science', 'Career & Writing'];
+    }
+
+    function isValidLevel(lvl) {
+      return lvl in ['Beginner', 'Intermediate', 'Advanced'];
+    }
+
+    function isValidStringArray(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 80));
+    }
+
+    function isValidRatingsArray(arr) {
+      return arr is list && arr.size() <= 500 && (arr.size() == 0 || (arr[0] is int && arr[0] >= 1 && arr[0] <= 5));
+    }
+
+    function isValidSlotsArray(arr) {
+      return arr is list && arr.size() >= 1 && arr.size() <= 40 && arr[0] is map;
+    }
+
+    // ---------- Entity Validation Blueprints ----------
+    function isValidPublicProfile(data) {
+      return data.keys().hasAll([
+        'uid', 'name', 'role', 'bio', 'avatarUrl',
+        'completedSessions', 'creditsEarned', 'xp', 'streak',
+        'badges', 'isPublic', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'name', 'role', 'bio', 'avatarUrl',
+        'completedSessions', 'creditsEarned', 'xp', 'streak',
+        'badges', 'isPublic', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+      && data.role is string && data.role.size() >= 1 && data.role.size() <= 100
+      && data.bio is string && data.bio.size() <= 240
+      && data.avatarUrl is string && data.avatarUrl.size() <= 32000
+      && data.completedSessions is int && data.completedSessions >= 0 && data.completedSessions <= 10000
+      && data.creditsEarned is int && data.creditsEarned >= 0 && data.creditsEarned <= 100000
+      && data.xp is int && data.xp >= 0 && data.xp <= 1000000
+      && data.streak is int && data.streak >= 0 && data.streak <= 3650
+      && isValidStringArray(data.badges, 12)
+      && data.isPublic is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateUser(data) {
+      return data.keys().hasAll([
+        'uid', 'email', 'name', 'rollNumber', 'theme', 'avatarUrl',
+        'startingCredits', 'xp', 'streak', 'badges',
+        'quizPassedIds', 'tutorQuestionsCount', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'email', 'name', 'rollNumber', 'theme', 'avatarUrl',
+        'startingCredits', 'xp', 'streak', 'badges',
+        'quizPassedIds', 'tutorQuestionsCount', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+      && data.rollNumber is string && data.rollNumber.size() >= 1 && data.rollNumber.size() <= 32
+      && data.theme in ['dark', 'light']
+      && data.avatarUrl is string && data.avatarUrl.size() <= 32000
+      && data.startingCredits is int && data.startingCredits == 10
+      && data.xp is int && data.xp >= 0 && data.xp <= 1000000
+      && data.streak is int && data.streak >= 0 && data.streak <= 3650
+      && isValidStringArray(data.badges, 12)
+      && isValidStringArray(data.quizPassedIds, 100)
+      && data.tutorQuestionsCount is int && data.tutorQuestionsCount >= 0 && data.tutorQuestionsCount <= 10000
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidOffer(data) {
+      return data.keys().hasAll([
+        'id', 'mentorId', 'mentorName', 'mentorAvatar',
+        'title', 'description', 'category', 'level',
+        'durationMinutes', 'creditCost', 'ratings', 'slots',
+        'isActive', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'mentorId', 'mentorName', 'mentorAvatar',
+        'title', 'description', 'category', 'level',
+        'durationMinutes', 'creditCost', 'ratings', 'slots',
+        'isActive', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id)
+      && isValidId(data.mentorId)
+      && data.mentorName is string && data.mentorName.size() >= 1 && data.mentorName.size() <= 80
+      && data.mentorAvatar is string && data.mentorAvatar.size() <= 32000
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+      && data.description is string && data.description.size() <= 400
+      && isValidCategory(data.category)
+      && isValidLevel(data.level)
+      && data.durationMinutes in [30, 60]
+      && data.creditCost is int && data.creditCost >= 1 && data.creditCost <= 5
+      && isValidRatingsArray(data.ratings)
+      && isValidSlotsArray(data.slots)
+      && data.isActive is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidRatingObject(rating) {
+      return rating == null || (
+        rating is map
+        && rating.keys().hasAll(['stars', 'comment', 'createdAt'])
+        && rating.keys().hasOnly(['stars', 'comment', 'createdAt'])
+        && rating.stars is int && rating.stars >= 1 && rating.stars <= 5
+        && rating.comment is string && rating.comment.size() <= 240
+        && rating.createdAt is string && rating.createdAt.size() <= 40
+      );
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll([
+        'id', 'offerId', 'offerTitle', 'category', 'level', 'slotId',
+        'learnerId', 'learnerName', 'mentorId', 'mentorName',
+        'startTime', 'durationMinutes', 'creditCost', 'status',
+        'rating', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'offerId', 'offerTitle', 'category', 'level', 'slotId',
+        'learnerId', 'learnerName', 'mentorId', 'mentorName',
+        'startTime', 'durationMinutes', 'creditCost', 'status',
+        'rating', 'cancelledAt', 'refundAmount', 'refundRule',
+        'completedAt', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id)
+      && isValidId(data.offerId)
+      && data.offerTitle is string && data.offerTitle.size() >= 3 && data.offerTitle.size() <= 120
+      && isValidCategory(data.category)
+      && isValidLevel(data.level)
+      && isValidId(data.slotId)
+      && isValidId(data.learnerId)
+      && data.learnerName is string && data.learnerName.size() >= 1 && data.learnerName.size() <= 80
+      && isValidId(data.mentorId)
+      && data.mentorName is string && data.mentorName.size() >= 1 && data.mentorName.size() <= 80
+      && data.learnerId != data.mentorId
+      && data.startTime is string && data.startTime.size() >= 10 && data.startTime.size() <= 40
+      && data.durationMinutes in [30, 60]
+      && data.creditCost is int && data.creditCost >= 1 && data.creditCost <= 5
+      && data.status in ['Booked', 'Completed', 'Cancelled']
+      && isValidRatingObject(data.rating)
+      && (!('refundAmount' in data) || (data.refundAmount is int && data.refundAmount >= 0 && data.refundAmount <= 5))
+      && (!('refundRule' in data) || data.refundRule in ['full', 'half_rounded_down'])
+      && (!('cancelledAt' in data) || (data.cancelledAt is string && data.cancelledAt.size() <= 40))
+      && (!('completedAt' in data) || (data.completedAt is string && data.completedAt.size() <= 40))
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidLedgerEntry(data) {
+      return data.keys().hasAll([
+        'id', 'memberId', 'type', 'amount', 'bookingId',
+        'offerTitle', 'counterpartyName', 'note', 'timestamp'
+      ])
+      && data.keys().hasOnly([
+        'id', 'memberId', 'type', 'amount', 'bookingId',
+        'offerTitle', 'counterpartyName', 'note', 'timestamp'
+      ])
+      && isValidId(data.id)
+      && isValidId(data.memberId)
+      && data.memberId == request.auth.uid
+      && data.type in ['booking', 'refund', 'earning']
+      && data.amount is int && data.amount >= -5 && data.amount <= 5
+      && isValidId(data.bookingId)
+      && data.offerTitle is string && data.offerTitle.size() >= 1 && data.offerTitle.size() <= 120
+      && data.counterpartyName is string && data.counterpartyName.size() >= 1 && data.counterpartyName.size() <= 80
+      && data.note is string && data.note.size() <= 200
+      && data.timestamp is timestamp;
+    }
+
+    // ---------- Collection Rules ----------
+
+    match /publicProfiles/{userId} {
+      allow get: if isValidId(userId)
+        && ((isSignedIn() && userId == request.auth.uid) || (resource != null && existing().isPublic == true));
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidPublicProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidPublicProfile(incoming())
+        && userId == request.auth.uid
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'role', 'bio', 'avatarUrl',
+          'completedSessions', 'creditsEarned', 'xp', 'streak',
+          'badges', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /users/{userId} {
+      // Strictly owner-only private PII isolation
+      allow get: if isSignedIn() && isValidId(userId) && userId == request.auth.uid;
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidPrivateUser(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidPrivateUser(incoming())
+        && userId == request.auth.uid
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().startingCredits == existing().startingCredits
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'rollNumber', 'theme', 'avatarUrl',
+          'xp', 'streak', 'badges', 'quizPassedIds',
+          'tutorQuestionsCount', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /offers/{offerId} {
+      allow get: if isValidId(offerId) && resource != null && existing().isActive == true;
+      allow list: if resource.data.isActive == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(offerId)
+        && isValidOffer(incoming())
+        && incoming().id == offerId
+        && incoming().mentorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(offerId)
+        && isValidOffer(incoming())
+        && incoming().id == existing().id
+        && incoming().mentorId == existing().mentorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Mentor edits own offer metadata or slots
+          (
+            existing().mentorId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'slots', 'isActive', 'updatedAt'])
+          )
+          // Action 2: Learner books or releases a slot on another mentor's offer
+          || (
+            existing().mentorId != request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['slots', 'updatedAt'])
+          )
+          // Action 3: Learner appends one rating after completing a session
+          || (
+            existing().mentorId != request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['ratings', 'updatedAt'])
+            && incoming().ratings.size() == existing().ratings.size() + 1
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(offerId)
+        && existing().mentorId == request.auth.uid;
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isSignedIn()
+        && isValidId(bookingId)
+        && resource != null
+        && (existing().learnerId == request.auth.uid || existing().mentorId == request.auth.uid);
+
+      allow list: if isSignedIn()
+        && (resource.data.learnerId == request.auth.uid || resource.data.mentorId == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(bookingId)
+        && isValidBooking(incoming())
+        && incoming().id == bookingId
+        && incoming().learnerId == request.auth.uid
+        && incoming().status == 'Booked'
+        && incoming().rating == null
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/offers/$(incoming().offerId));
+
+      allow update: if isVerifiedUser()
+        && isValidId(bookingId)
+        && isValidBooking(incoming())
+        && incoming().id == existing().id
+        && incoming().offerId == existing().offerId
+        && incoming().slotId == existing().slotId
+        && incoming().learnerId == existing().learnerId
+        && incoming().mentorId == existing().mentorId
+        && incoming().creditCost == existing().creditCost
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Learner cancels a Booked session
+          (
+            existing().status == 'Booked'
+            && existing().learnerId == request.auth.uid
+            && incoming().status == 'Cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'cancelledAt', 'refundAmount', 'refundRule', 'updatedAt'])
+          )
+          // Action 2: Mentor marks a Booked session Completed
+          || (
+            existing().status == 'Booked'
+            && existing().mentorId == request.auth.uid
+            && incoming().status == 'Completed'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'completedAt', 'updatedAt'])
+          )
+          // Action 3: Learner submits a one-time rating on a Completed session
+          || (
+            existing().status == 'Completed'
+            && existing().rating == null
+            && existing().learnerId == request.auth.uid
+            && incoming().status == 'Completed'
+            && incoming().rating != null
+            && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    match /ledger/{entryId} {
+      allow get: if isSignedIn() && isValidId(entryId) && resource != null && existing().memberId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.memberId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(entryId)
+        && isValidLedgerEntry(incoming())
+        && incoming().id == entryId
+        && incoming().timestamp == request.time;
+
+      allow update, delete: if false;
+    }
+  }
+}
