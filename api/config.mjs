@@ -1,0 +1,1 @@
+export default {fetch(){return Response.json({tutor:Boolean(process.env.OPENAI_API_KEY),apiKey:process.env.FIREBASE_WEB_API_KEY,projectId:process.env.FIREBASE_PROJECT_ID,appId:process.env.FIREBASE_APP_ID})}}

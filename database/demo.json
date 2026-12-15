@@ -1,0 +1,754 @@
+{
+  "offers": [
+    {
+      "title": "Python Essentials",
+      "category": "Coding",
+      "level": "Beginner",
+      "cost": 3,
+      "duration": 60,
+      "id": 0,
+      "mentor": 1,
+      "slots": [
+        1797060600000,
+        1797280200000,
+        1797294600000,
+        1797377400000,
+        1797550200000,
+        1797723000000
+      ]
+    },
+    {
+      "title": "UI Design in Figma",
+      "category": "Design",
+      "level": "Intermediate",
+      "cost": 4,
+      "duration": 60,
+      "id": 1,
+      "mentor": 2,
+      "slots": [
+        1797067800000,
+        1797280200000,
+        1797294600000,
+        1797377400000,
+        1797550200000,
+        1797723000000
+      ]
+    },
+    {
+      "title": "Acoustic Guitar",
+      "category": "Music",
+      "level": "Beginner",
+      "cost": 2,
+      "duration": 30,
+      "id": 2,
+      "mentor": 3,
+      "slots": [
+        1797075000000,
+        1797280200000,
+        1797294600000,
+        1797377400000,
+        1797550200000,
+        1797723000000
+      ]
+    },
+    {
+      "title": "Conversational Spanish",
+      "category": "Languages",
+      "level": "Beginner",
+      "cost": 3,
+      "duration": 30,
+      "id": 3,
+      "mentor": 4,
+      "slots": [
+        1797082200000,
+        1797280200000,
+        1797294600000,
+        1797377400000,
+        1797550200000,
+        1797723000000
+      ]
+    },
+    {
+      "title": "Data Structures",
+      "category": "Coding",
+      "level": "Advanced",
+      "cost": 5,
+      "duration": 60,
+      "id": 4,
+      "mentor": 5,
+      "slots": [
+        1797089400000,
+        1797280200000,
+        1797294600000,
+        1797377400000,
+        1797550200000,
+        1797723000000
+      ]
+    },
+    {
+      "title": "Street Photography",
+      "category": "Creative",
+      "level": "Intermediate",
+      "cost": 3,
+      "duration": 60,
+      "id": 5,
+      "mentor": 6,
+      "slots": [
+        1797096600000,
+        1797280200000,
+        1797294600000,
+        1797377400000,
+        1797550200000,
+        1797723000000
+      ]
+    },
+    {
+      "title": "Calculus Made Simple",
+      "category": "Academics",
+      "level": "Beginner",
+      "cost": 2,
+      "duration": 60,
+      "id": 6,
+      "mentor": 7,
+      "slots": [
+        1797103800000,
+        1797280200000,
+        1797294600000,
+        1797377400000,
+        1797550200000,
+        1797723000000
+      ]
+    },
+    {
+      "title": "Jazz Piano",
+      "category": "Music",
+      "level": "Advanced",
+      "cost": 5,
+      "duration": 60,
+      "id": 7,
+      "mentor": 1,
+      "slots": [
+        1797111000000,
+        1797285600000,
+        1797300000000,
+        1797382800000,
+        1797555600000,
+        1797728400000
+      ]
+    },
+    {
+      "title": "Digital Illustration",
+      "category": "Design",
+      "level": "Beginner",
+      "cost": 3,
+      "duration": 60,
+      "id": 8,
+      "mentor": 2,
+      "slots": [
+        1797118200000,
+        1797285600000,
+        1797300000000,
+        1797382800000,
+        1797555600000,
+        1797728400000
+      ]
+    },
+    {
+      "title": "French Conversation",
+      "category": "Languages",
+      "level": "Intermediate",
+      "cost": 2,
+      "duration": 30,
+      "id": 9,
+      "mentor": 3,
+      "slots": [
+        1797125400000,
+        1797285600000,
+        1797300000000,
+        1797382800000,
+        1797555600000,
+        1797728400000
+      ]
+    },
+    {
+      "title": "Creative Writing",
+      "category": "Creative",
+      "level": "Beginner",
+      "cost": 1,
+      "duration": 30,
+      "id": 10,
+      "mentor": 4,
+      "slots": [
+        1797132600000,
+        1797285600000,
+        1797300000000,
+        1797382800000,
+        1797555600000,
+        1797728400000
+      ]
+    },
+    {
+      "title": "Physics of Motion",
+      "category": "Academics",
+      "level": "Intermediate",
+      "cost": 4,
+      "duration": 60,
+      "id": 11,
+      "mentor": 5,
+      "slots": [
+        1797139800000,
+        1797285600000,
+        1797300000000,
+        1797382800000,
+        1797555600000,
+        1797728400000
+      ]
+    },
+    {
+      "title": "React Components",
+      "category": "Coding",
+      "level": "Intermediate",
+      "cost": 4,
+      "duration": 60,
+      "id": 12,
+      "mentor": 6,
+      "slots": [
+        1797147000000,
+        1797285600000,
+        1797300000000,
+        1797382800000,
+        1797555600000,
+        1797728400000
+      ]
+    },
+    {
+      "title": "Typography Studio",
+      "category": "Design",
+      "level": "Advanced",
+      "cost": 5,
+      "duration": 60,
+      "id": 13,
+      "mentor": 7,
+      "slots": [
+        1797154200000,
+        1797285600000,
+        1797300000000,
+        1797382800000,
+        1797555600000,
+        1797728400000
+      ]
+    },
+    {
+      "title": "Songwriting Basics",
+      "category": "Music",
+      "level": "Beginner",
+      "cost": 2,
+      "duration": 30,
+      "id": 14,
+      "mentor": 1,
+      "slots": [
+        1797273000000,
+        1797305400000,
+        1797312600000
+      ]
+    },
+    {
+      "title": "Public Speaking",
+      "category": "Creative",
+      "level": "Beginner",
+      "cost": 3,
+      "duration": 30,
+      "id": 15,
+      "mentor": 0,
+      "slots": [
+        1797291000000,
+        1797305400000,
+        1797388200000,
+        1797561000000,
+        1797733800000
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "SS-1001",
+      "user": 2,
+      "mentor": 1,
+      "offer": 0,
+      "cost": 3,
+      "duration": 60,
+      "start": 1797060600000,
+      "status": "Completed",
+      "review": "The list exercises helped me understand why my loop skipped the last item. I left with a practice file.",
+      "ratedAt": 1797064200000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1002",
+      "user": 3,
+      "mentor": 2,
+      "offer": 1,
+      "cost": 4,
+      "duration": 60,
+      "start": 1797067800000,
+      "status": "Completed",
+      "review": "We rebuilt a signup screen using auto layout. I would have liked a little more time on responsive frames.",
+      "ratedAt": 1797071400000,
+      "stars": 4,
+      "sample": true
+    },
+    {
+      "id": "SS-1003",
+      "user": 4,
+      "mentor": 3,
+      "offer": 2,
+      "cost": 2,
+      "duration": 30,
+      "start": 1797075000000,
+      "status": "Completed",
+      "review": "Switching between G and C finally clicked when we slowed the strumming pattern down.",
+      "ratedAt": 1797076800000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1004",
+      "user": 5,
+      "mentor": 4,
+      "offer": 3,
+      "cost": 3,
+      "duration": 30,
+      "start": 1797082200000,
+      "status": "Completed",
+      "review": "Ordering lunch in Spanish was fun. The last conversation went a bit fast for me.",
+      "ratedAt": 1797084000000,
+      "stars": 4,
+      "sample": true
+    },
+    {
+      "id": "SS-1005",
+      "user": 6,
+      "mentor": 5,
+      "offer": 4,
+      "cost": 5,
+      "duration": 60,
+      "start": 1797089400000,
+      "status": "Completed",
+      "review": "Tracing a queue on paper made the implementation easier to follow.",
+      "ratedAt": 1797093000000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1006",
+      "user": 7,
+      "mentor": 6,
+      "offer": 5,
+      "cost": 3,
+      "duration": 60,
+      "start": 1797096600000,
+      "status": "Completed",
+      "review": "We reviewed three of my photos and tried different crops. The feedback was specific.",
+      "ratedAt": 1797100200000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1007",
+      "user": 1,
+      "mentor": 7,
+      "offer": 6,
+      "cost": 2,
+      "duration": 60,
+      "start": 1797103800000,
+      "status": "Completed",
+      "review": "The slope example helped me see what the derivative represents. More practice problems would help.",
+      "ratedAt": 1797107400000,
+      "stars": 4,
+      "sample": true
+    },
+    {
+      "id": "SS-1008",
+      "user": 2,
+      "mentor": 1,
+      "offer": 7,
+      "cost": 5,
+      "duration": 60,
+      "start": 1797111000000,
+      "status": "Completed",
+      "review": "We broke a chord progression into two bars at a time and practised with a metronome.",
+      "ratedAt": 1797114600000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1009",
+      "user": 3,
+      "mentor": 2,
+      "offer": 8,
+      "cost": 3,
+      "duration": 60,
+      "start": 1797118200000,
+      "status": "Completed",
+      "review": "Seeing the sketch turn into separate colour layers was useful. The shading demo was short.",
+      "ratedAt": 1797121800000,
+      "stars": 4,
+      "sample": true
+    },
+    {
+      "id": "SS-1010",
+      "user": 4,
+      "mentor": 3,
+      "offer": 9,
+      "cost": 2,
+      "duration": 30,
+      "start": 1797125400000,
+      "status": "Completed",
+      "review": "I got to practise directions and hear how to improve my pronunciation.",
+      "ratedAt": 1797127200000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1011",
+      "user": 5,
+      "mentor": 4,
+      "offer": 10,
+      "cost": 1,
+      "duration": 30,
+      "start": 1797132600000,
+      "status": "Completed",
+      "review": "The opening paragraph exercise was helpful, but we ran out of time for a second draft.",
+      "ratedAt": 1797134400000,
+      "stars": 4,
+      "sample": true
+    },
+    {
+      "id": "SS-1012",
+      "user": 6,
+      "mentor": 5,
+      "offer": 11,
+      "cost": 4,
+      "duration": 60,
+      "start": 1797139800000,
+      "status": "Completed",
+      "review": "Drawing the force diagram first made the equations much less confusing.",
+      "ratedAt": 1797143400000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1013",
+      "user": 7,
+      "mentor": 6,
+      "offer": 12,
+      "cost": 4,
+      "duration": 60,
+      "start": 1797147000000,
+      "status": "Completed",
+      "review": "We fixed a state update in a small counter and then tried the same pattern on a list.",
+      "ratedAt": 1797150600000,
+      "stars": 5,
+      "sample": true
+    },
+    {
+      "id": "SS-1014",
+      "user": 1,
+      "mentor": 7,
+      "offer": 13,
+      "cost": 5,
+      "duration": 60,
+      "start": 1797154200000,
+      "status": "Completed",
+      "review": "The before and after spacing comparison made my poster easier to read.",
+      "ratedAt": 1797157800000,
+      "stars": 4,
+      "sample": true
+    },
+    {
+      "id": "SS-1015",
+      "user": 3,
+      "mentor": 1,
+      "offer": 14,
+      "cost": 2,
+      "duration": 30,
+      "start": 1797273000000,
+      "status": "Booked"
+    },
+    {
+      "id": "SS-1016",
+      "user": 4,
+      "mentor": 1,
+      "offer": 14,
+      "cost": 2,
+      "duration": 30,
+      "start": 1797305400000,
+      "status": "Booked"
+    },
+    {
+      "id": "SS-1017",
+      "user": 5,
+      "mentor": 1,
+      "offer": 14,
+      "cost": 2,
+      "duration": 30,
+      "start": 1797312600000,
+      "status": "Booked"
+    }
+  ],
+  "entries": [
+    {
+      "u": 2,
+      "type": "Booking",
+      "amount": -3,
+      "at": 1797057000000,
+      "id": "SS-1001",
+      "offer": 0
+    },
+    {
+      "u": 1,
+      "type": "Earning",
+      "amount": 3,
+      "at": 1797064200000,
+      "id": "SS-1001",
+      "offer": 0
+    },
+    {
+      "u": 3,
+      "type": "Booking",
+      "amount": -4,
+      "at": 1797064200000,
+      "id": "SS-1002",
+      "offer": 1
+    },
+    {
+      "u": 2,
+      "type": "Earning",
+      "amount": 4,
+      "at": 1797071400000,
+      "id": "SS-1002",
+      "offer": 1
+    },
+    {
+      "u": 4,
+      "type": "Booking",
+      "amount": -2,
+      "at": 1797071400000,
+      "id": "SS-1003",
+      "offer": 2
+    },
+    {
+      "u": 3,
+      "type": "Earning",
+      "amount": 2,
+      "at": 1797078600000,
+      "id": "SS-1003",
+      "offer": 2
+    },
+    {
+      "u": 5,
+      "type": "Booking",
+      "amount": -3,
+      "at": 1797078600000,
+      "id": "SS-1004",
+      "offer": 3
+    },
+    {
+      "u": 4,
+      "type": "Earning",
+      "amount": 3,
+      "at": 1797085800000,
+      "id": "SS-1004",
+      "offer": 3
+    },
+    {
+      "u": 6,
+      "type": "Booking",
+      "amount": -5,
+      "at": 1797085800000,
+      "id": "SS-1005",
+      "offer": 4
+    },
+    {
+      "u": 5,
+      "type": "Earning",
+      "amount": 5,
+      "at": 1797093000000,
+      "id": "SS-1005",
+      "offer": 4
+    },
+    {
+      "u": 7,
+      "type": "Booking",
+      "amount": -3,
+      "at": 1797093000000,
+      "id": "SS-1006",
+      "offer": 5
+    },
+    {
+      "u": 6,
+      "type": "Earning",
+      "amount": 3,
+      "at": 1797100200000,
+      "id": "SS-1006",
+      "offer": 5
+    },
+    {
+      "u": 1,
+      "type": "Booking",
+      "amount": -2,
+      "at": 1797100200000,
+      "id": "SS-1007",
+      "offer": 6
+    },
+    {
+      "u": 7,
+      "type": "Earning",
+      "amount": 2,
+      "at": 1797107400000,
+      "id": "SS-1007",
+      "offer": 6
+    },
+    {
+      "u": 2,
+      "type": "Booking",
+      "amount": -5,
+      "at": 1797107400000,
+      "id": "SS-1008",
+      "offer": 7
+    },
+    {
+      "u": 1,
+      "type": "Earning",
+      "amount": 5,
+      "at": 1797114600000,
+      "id": "SS-1008",
+      "offer": 7
+    },
+    {
+      "u": 3,
+      "type": "Booking",
+      "amount": -3,
+      "at": 1797114600000,
+      "id": "SS-1009",
+      "offer": 8
+    },
+    {
+      "u": 2,
+      "type": "Earning",
+      "amount": 3,
+      "at": 1797121800000,
+      "id": "SS-1009",
+      "offer": 8
+    },
+    {
+      "u": 4,
+      "type": "Booking",
+      "amount": -2,
+      "at": 1797121800000,
+      "id": "SS-1010",
+      "offer": 9
+    },
+    {
+      "u": 3,
+      "type": "Earning",
+      "amount": 2,
+      "at": 1797129000000,
+      "id": "SS-1010",
+      "offer": 9
+    },
+    {
+      "u": 5,
+      "type": "Booking",
+      "amount": -1,
+      "at": 1797129000000,
+      "id": "SS-1011",
+      "offer": 10
+    },
+    {
+      "u": 4,
+      "type": "Earning",
+      "amount": 1,
+      "at": 1797136200000,
+      "id": "SS-1011",
+      "offer": 10
+    },
+    {
+      "u": 6,
+      "type": "Booking",
+      "amount": -4,
+      "at": 1797136200000,
+      "id": "SS-1012",
+      "offer": 11
+    },
+    {
+      "u": 5,
+      "type": "Earning",
+      "amount": 4,
+      "at": 1797143400000,
+      "id": "SS-1012",
+      "offer": 11
+    },
+    {
+      "u": 7,
+      "type": "Booking",
+      "amount": -4,
+      "at": 1797143400000,
+      "id": "SS-1013",
+      "offer": 12
+    },
+    {
+      "u": 6,
+      "type": "Earning",
+      "amount": 4,
+      "at": 1797150600000,
+      "id": "SS-1013",
+      "offer": 12
+    },
+    {
+      "u": 1,
+      "type": "Booking",
+      "amount": -5,
+      "at": 1797150600000,
+      "id": "SS-1014",
+      "offer": 13
+    },
+    {
+      "u": 7,
+      "type": "Earning",
+      "amount": 5,
+      "at": 1797157800000,
+      "id": "SS-1014",
+      "offer": 13
+    },
+    {
+      "u": 3,
+      "type": "Booking",
+      "amount": -2,
+      "at": 1797269400000,
+      "id": "SS-1015",
+      "offer": 14
+    },
+    {
+      "u": 4,
+      "type": "Booking",
+      "amount": -2,
+      "at": 1797275892452,
+      "id": "SS-1016",
+      "offer": 14
+    },
+    {
+      "u": 5,
+      "type": "Booking",
+      "amount": -2,
+      "at": 1797275892452,
+      "id": "SS-1017",
+      "offer": 14
+    }
+  ],
+  "next": 1018,
+  "retained": 0,
+  "saved": [],
+  "revision": 0
+}
