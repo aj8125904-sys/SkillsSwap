@@ -260,18 +260,61 @@ function renderMeadowCard(){
  if(countEl)countEl.textContent=(meadowIdx+1)+' / '+meadowCards.length
 }
 
+let chapterLockUntil=0, chapterSpyRaf=0
+function setActiveChapter(idx){
+ const dots=[...document.querySelectorAll('.chapterNav button')]
+ if(!dots.length)return
+ for(const d of dots){
+  const on=d.dataset.jumpChapter===String(idx)
+  d.classList.toggle('active',on)
+  if(on)d.setAttribute('aria-current','location')
+  else d.removeAttribute('aria-current')
+ }
+}
+function syncActiveChapter(){
+ if(page!=='home'||performance.now()<chapterLockUntil)return
+ const secs=[...document.querySelectorAll('main > section[data-chapter]')]
+ if(!secs.length)return
+ const docH=document.documentElement.scrollHeight
+ if(scrollY<80){setActiveChapter(secs[0].dataset.chapter);return}
+ if(scrollY+innerHeight>=docH-48){setActiveChapter(secs[secs.length-1].dataset.chapter);return}
+ const anchor=innerHeight*0.42
+ let best=secs[0], bestDist=Infinity
+ for(const sec of secs){
+  const r=sec.getBoundingClientRect()
+  if(r.top<=anchor&&r.bottom>=anchor){best=sec;break}
+  const dist=Math.min(Math.abs(r.top-anchor),Math.abs(r.bottom-anchor))
+  if(dist<bestDist){bestDist=dist;best=sec}
+ }
+ setActiveChapter(best.dataset.chapter)
+}
+function jumpToChapter(idx){
+ const targetSec=document.querySelector('main > section[data-chapter="'+idx+'"]')
+ if(!targetSec)return
+ chapterLockUntil=performance.now()+(reduced.matches||localStorage.motion==='off'?80:700)
+ setActiveChapter(idx)
+ targetSec.scrollIntoView({behavior:reduced.matches||localStorage.motion==='off'?'auto':'smooth',block:'start'})
+}
 function bindHomeChapters(){
  homeChapterObs?.disconnect()
- const secs=[...document.querySelectorAll('main > section[data-chapter]')]
- const dots=[...document.querySelectorAll('.chapterNav button')]
- if(!secs.length||!dots.length)return
- homeChapterObs=new IntersectionObserver(entries=>{
-  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0]
-  if(!visible)return
-  const idx=visible.target.dataset.chapter
-  dots.forEach(d=>d.classList.toggle('active',d.dataset.jumpChapter===idx))
- },{threshold:[0.35,0.65]})
- secs.forEach(sec=>homeChapterObs.observe(sec))
+ const nav=$('.chapterNav')
+ if(!nav)return
+ chapterLockUntil=0
+ syncActiveChapter()
+ nav.onkeydown=e=>{
+  const btns=[...nav.querySelectorAll('button[data-jump-chapter]')]
+  const cur=btns.indexOf(document.activeElement)
+  if(cur<0)return
+  let next=cur
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')next=Math.min(btns.length-1,cur+1)
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft')next=Math.max(0,cur-1)
+  else if(e.key==='Home')next=0
+  else if(e.key==='End')next=btns.length-1
+  else return
+  e.preventDefault()
+  btns[next].focus()
+  jumpToChapter(btns[next].dataset.jumpChapter)
+ }
 }
 
 // Focused Home with Hero, 01 Orbit, 02 Featured Skills, 03 Meadow Flashcards, 04 Journey & Credits, 05 Tools & Mentors, FAQ + CTA
@@ -478,6 +521,9 @@ addEventListener('scroll',()=>{
   if(bar){
    const docH=Math.max(1,document.documentElement.scrollHeight-innerHeight)
    bar.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/docH)).toFixed(4)+')'
+  }
+  if(!chapterSpyRaf){
+   chapterSpyRaf=requestAnimationFrame(()=>{chapterSpyRaf=0;syncActiveChapter()})
   }
  }
  if(!reduced.matches&&localStorage.motion!=='off'&&$('.view')&&scrollY>40&&scrollY<innerHeight*1.3)$('.view').style.transform='scale('+(1+scrollY/innerHeight*.13)+') translateY('+scrollY*.16+'px)'
@@ -1135,8 +1181,7 @@ async function toggleTutorMic(){
 document.addEventListener('click',async e=>{
  const jumpChap=e.target.closest('[data-jump-chapter]')
  if(jumpChap){
-  const targetSec=document.querySelector('main > section[data-chapter="'+jumpChap.dataset.jumpChapter+'"]')
-  targetSec?.scrollIntoView({behavior:reduced.matches||localStorage.motion==='off'?'auto':'smooth'})
+  jumpToChapter(jumpChap.dataset.jumpChapter)
   return
  }
  const actTab=e.target.closest('[data-act-filter]')
